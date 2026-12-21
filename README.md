@@ -1,92 +1,92 @@
-# Agent NLU avec Interface Graphique
+# NLU agent with a graphical interface
 
-Interface agentique de traitement du langage naturel avec reconnaissance d'intentions et exécution d'actions personnalisées. Cette solution propose une alternative légère aux LLM pour des tâches d'intentions simples et répétitives.
+Agentic natural language processing interface with intent recognition and custom action execution. This solution offers a lightweight alternative to LLMs for simple, repetitive intent tasks.
 
-## Fonctionnalités
+## Features
 
-- **Interface graphique moderne** avec PyQt5
-- **Double méthode de détection d'intention** :
-  - Classification par modèle PyTorch entraîné
-  - Recherche par similarité vectorielle avec embeddings
-- **Actions personnalisables** définies par l'utilisateur
-- **Cache d'embeddings optimisé** pour des performances temps réel
-- **Interface vocale** (en développement)
-- **Configuration dynamique** des paramètres
+- **Modern graphical interface** with PyQt5
+- **Two intent detection methods**:
+  - Classification with a trained PyTorch model
+  - Vector similarity search with embeddings
+- **Customizable actions** defined by the user
+- **Optimized embedding cache** for real-time performance
+- **Voice interface** (in development)
+- **Dynamic configuration** of parameters
 
 ![Interface PyQt](screenshot.png)
 
-## Approche Technique
+## Technical approach
 
-### Méthodes de Détection d'Intention
+### Intent detection methods
 
-**1. Classification PyTorch**
-- Entraînement d'un modèle de classification neuronal
-- Optimisé pour des intentions récurrentes et bien définies
-- Temps de réponse ultra-rapide après entraînement
-- Idéal pour des domaines spécialisés avec vocabulaire limité
+**1. PyTorch classification**
+- Training of a neural classification model
+- Optimized for recurring, well-defined intents
+- Very fast response time after training
+- Well suited to specialized domains with a limited vocabulary
 
-**2. Similarité Vectorielle**
-- Calcul de distance cosinus entre embeddings
-- Aucun entraînement nécessaire
-- Flexibilité maximale pour nouvelles intentions
-- Basé sur des modèles pré-entraînés (sentence-transformers)
+**2. Vector similarity**
+- Cosine distance computed between embeddings
+- No training needed
+- Maximum flexibility for new intents
+- Based on pre-trained models (sentence-transformers)
 
-### Optimisation et Cache
+### Optimization and cache
 
-Le système implémente un cache intelligent des embeddings qui :
-- Évite le recalcul des représentations vectorielles
-- Réduit la latence de 80% en moyenne
-- Persiste entre les sessions
-- S'adapte automatiquement aux nouvelles intentions
+The system implements a smart embedding cache that:
+- Avoids recomputing vector representations
+- Reduces latency by 80% on average
+- Persists between sessions
+- Adapts automatically to new intents
 
-### Légitimité de l'Approche
+### Why this approach makes sense
 
-À l'ère des LLM omniprésents, cette solution répond à un besoin réel :
-- **Efficacité énergétique** : Consommation 1000x moindre qu'un LLM
-- **Latence minimale** : Réponse en millisecondes vs secondes
-- **Contrôle total** : Prédictibilité des réponses
-- **Coût maîtrisé** : Aucune API externe requise
-- **Déploiement local** : Indépendance vis-à-vis des services cloud
+In an era where LLMs are everywhere, this solution meets a real need:
+- **Energy efficiency**: 1000x lower consumption than an LLM
+- **Minimal latency**: responses in milliseconds vs seconds
+- **Full control**: predictable responses
+- **Controlled cost**: no external API required
+- **Local deployment**: independence from cloud services
 
-Pour des tâches d'intention simple (domotique, commandes système, workflows répétitifs), cette approche surpasse les LLM en termes de rapport performance/ressources.
+For simple intent tasks (home automation, system commands, repetitive workflows), this approach outperforms LLMs in terms of performance per resource used.
 
 ## Installation
 
-1. Installer les dépendances :
+1. Install the dependencies:
 ```bash
 pip install PyQt5 torch scikit-learn sentence-transformers speechrecognition
 ```
 
-2. Vérifier l'installation :
+2. Check the installation:
 ```bash
 python test_interface.py
 ```
 
-## Utilisation
+## Usage
 
-### Interface Graphique (Recommandée)
+### Graphical interface (recommended)
 ```bash
 python run_gui.py
 ```
-ou
+or
 ```bash
 python project.py --gui
 ```
 
-### Interface Terminal
+### Terminal interface
 ```bash
 python project.py
 ```
 
-## Actions Disponibles
+## Available actions
 
-Les actions sont définies dans `actions.py`. Vous pouvez :
+Actions are defined in `actions.py`. You can:
 
-1. **Ajouter de nouvelles actions** en modifiant le dictionnaire `ACTIONS`
-2. **Personnaliser le code** de chaque action
-3. **Recharger les actions** sans redémarrer l'application
+1. **Add new actions** by editing the `ACTIONS` dictionary
+2. **Customize the code** of each action
+3. **Reload the actions** without restarting the application
 
-### Exemple d'action personnalisée :
+### Example of a custom action:
 ```python
 "ma_nouvelle_action": {
     "description": "Description de l'action",
@@ -100,16 +100,16 @@ def execute():
 
 ## Configuration
 
-### Paramètres modifiables :
-- **Mode de détection** : Classification PyTorch vs Recherche vectorielle
-- **Seuil de confiance** : Minimum requis pour exécuter une action
-- **Cache d'embeddings** : Optimisation automatique des performances
-- **Modèle d'embedding** : sentence-transformers personnalisable
+### Adjustable parameters:
+- **Detection mode**: PyTorch classification vs vector search
+- **Confidence threshold**: minimum required to execute an action
+- **Embedding cache**: automatic performance optimization
+- **Embedding model**: customizable sentence-transformers model
 
-### Fichiers de configuration :
-- `actions.py` : Définition des actions
-- `cache_embeddings.json` : Cache persistant des embeddings
-- `intent_classifier.pth` : Modèle PyTorch entraîné
+### Configuration files:
+- `actions.py`: action definitions
+- `cache_embeddings.json`: persistent embedding cache
+- `intent_classifier.pth`: trained PyTorch model
 
 ## Architecture
 
@@ -123,27 +123,27 @@ project.py          # Agent NLU principal
 └── utils.py           # Modèles et utilitaires
 ```
 
-## Interface Graphique
+## Graphical interface
 
-L'interface graphique offre :
+The graphical interface offers:
 
-- **Zone de conversation** avec historique coloré
-- **Configuration en temps réel** des paramètres de détection
-- **Saisie intuitive** avec raccourcis clavier
-- **Rechargement à chaud** des actions
-- **Feedback visuel** pour chaque action
-- **Métriques de performance** (temps de réponse, confiance)
+- **Conversation area** with a color-coded history
+- **Real-time configuration** of the detection parameters
+- **Intuitive input** with keyboard shortcuts
+- **Hot reloading** of actions
+- **Visual feedback** for each action
+- **Performance metrics** (response time, confidence)
 
-### Raccourcis :
-- `Entrée` : Envoyer la commande
-- `Ctrl+R` : Recharger les actions
-- `Escape` : Focus sur la saisie
+### Shortcuts:
+- `Entrée`: send the command
+- `Ctrl+R`: reload the actions
+- `Escape`: focus the input field
 
-## Interface Vocale
+## Voice interface
 
-Possibilité d'ajouter Whisper et un système push-to-talk pour une interaction mains-libres complète.
+Whisper and a push-to-talk system could be added for fully hands-free interaction.
 
-## Exemples de Commandes
+## Example commands
 
 - "allume la lumière"
 - "lance ma musique" 
@@ -151,26 +151,25 @@ Possibilité d'ajouter Whisper et un système push-to-talk pour une interaction 
 - "éteins tout"
 - "joue une chanson"
 
-## Développement
+## Development
 
-### Ajouter une nouvelle action :
+### Adding a new action:
 
-1. Éditer `actions.py`
-2. Ajouter l'intention dans `ACTIONS`
-3. Cliquer sur "Recharger Actions" dans l'interface
-4. Tester la nouvelle commande
+1. Edit `actions.py`
+2. Add the intent to `ACTIONS`
+3. Click "Recharger Actions" in the interface
+4. Test the new command
 
-### Optimiser les performances :
+### Optimizing performance:
 
-1. Utiliser le mode classification pour les intentions fréquentes
-2. Ajuster le seuil de confiance selon vos besoins
-3. Monitorer le cache d'embeddings
-4. Entraîner un modèle PyTorch spécialisé si nécessaire
+1. Use classification mode for frequent intents
+2. Adjust the confidence threshold to your needs
+3. Monitor the embedding cache
+4. Train a specialized PyTorch model if needed
 
-### Débugger :
+### Debugging:
 
-1. Lancer `python test_interface.py`
-2. Vérifier les logs dans l'interface graphique
-3. Analyser les scores de confiance
-4. Ajuster les paramètres de détection
-
+1. Run `python test_interface.py`
+2. Check the logs in the graphical interface
+3. Analyze the confidence scores
+4. Adjust the detection parameters
